@@ -1,0 +1,25 @@
+
+# Virtual environment
+.venv/
+
+# Environment variables and secrets
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# IDE settings
+.vscode/
+
+# Data and vector database
+data/
+chroma_db/
+
+# Operating system
+.DS_Store
+# Test and tool caches
+.pytest_cache/
+
+# Logs
+logs/

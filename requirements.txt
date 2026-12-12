@@ -1,0 +1,34 @@
+# --- PDF processing ---
+pymupdf
+
+# --- Text splitting ---
+langchain-text-splitters
+
+# --- Embeddings and reranking (also installs PyTorch and transformers) ---
+sentence-transformers
+
+# --- Vector database and keyword search ---
+chromadb
+rank-bm25
+
+# --- Backend API ---
+fastapi
+uvicorn[standard]
+python-multipart
+
+# --- Frontend ---
+streamlit
+requests
+
+# --- Configuration ---
+python-dotenv
+
+# --- Data handling and evaluation ---
+numpy
+pandas
+
+# --- Testing ---
+pytest
+
+# --- LLM (Gemini) ---
+google-genai
