@@ -10,12 +10,13 @@ import pymupdf
 class PageText:
     """The text of one PDF page, plus where it came from."""
 
+    doc_id: str
     filename: str
     page_number: int  # 1-based, the way a person would read it
     text: str
 
 
-def extract_pages(pdf_path: str | Path) -> list[PageText]:
+def extract_pages(pdf_path: str | Path, doc_id: str) -> list[PageText]:
     """Read a PDF and return one PageText per page."""
     path = Path(pdf_path)
     pages: list[PageText] = []
@@ -25,6 +26,7 @@ def extract_pages(pdf_path: str | Path) -> list[PageText]:
             text = page.get_text().strip()
             pages.append(
                 PageText(
+                    doc_id=doc_id,
                     filename=path.name,
                     page_number=index + 1,
                     text=text,
