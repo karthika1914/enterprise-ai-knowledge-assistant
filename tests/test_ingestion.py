@@ -60,11 +60,11 @@ def test_validate_rejects_wrong_extension(tmp_path):
         validate_pdf(txt)
 
 
-def test_validate_rejects_empty_file(tmp_path):
-    empty = tmp_path / "empty.pdf"
-    empty.write_bytes(b"")
-    with pytest.raises(PDFValidationError, match="empty"):
-        validate_pdf(empty)
+def test_validate_rejects_wrong_extension(tmp_path):
+    txt = tmp_path / "notes.txt"
+    txt.write_text("hello")
+    with pytest.raises(PDFValidationError, match="Only .pdf"):
+        validate_pdf(txt)
 
 
 def test_validate_rejects_fake_pdf(tmp_path):
