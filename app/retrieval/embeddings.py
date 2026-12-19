@@ -18,7 +18,7 @@ class Embedder:
 
     @property
     def dimension(self) -> int:
-        return self.model.get_sentence_embedding_dimension()
+        return self.model.get_embedding_dimension()
 
     def embed_documents(self, texts: list[str], batch_size: int = 32) -> np.ndarray:
         """Embed many passages. Returns an array of shape (len(texts), dimension)."""
