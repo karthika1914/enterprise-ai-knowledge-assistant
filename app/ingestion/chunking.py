@@ -6,8 +6,8 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from app.ingestion.pdf_loader import PageText
 
-CHUNK_SIZE = 1000  # characters, roughly 250 tokens
-CHUNK_OVERLAP = 150
+CHUNK_SIZE = 600  # characters, roughly 150 tokens for plain prose, more for math-heavy text
+CHUNK_OVERLAP = 90
 MIN_CHUNK_CHARS = 40  # skip fragments too short to be useful, like a lone "3.1"
 
 

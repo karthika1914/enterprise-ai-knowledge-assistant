@@ -1,6 +1,6 @@
 """Tests for chunking."""
 
-from app.ingestion.chunking import chunk_pages
+from app.ingestion.chunking import CHUNK_SIZE, chunk_pages
 from app.ingestion.pdf_loader import PageText
 
 
@@ -11,7 +11,7 @@ def make_page(text, page_number=1):
 def test_no_chunk_is_too_long():
     chunks = chunk_pages([make_page("word " * 600)])
     assert len(chunks) > 1
-    assert all(len(c.text) <= 1000 for c in chunks)
+    assert all(len(c.text) <= CHUNK_SIZE for c in chunks)
 
 
 def test_page_numbers_are_kept():
